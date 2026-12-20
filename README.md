@@ -4,6 +4,9 @@
 
 Built for the **BNB Privacy Hackathon — Shielded Labs × NoirWallet Track**.
 
+- **Live Demo:** https://nguyenhuuthang1206-byte.github.io/zecfuel-bnb/
+- **Repository:** https://github.com/nguyenhuuthang1206-byte/zecfuel-bnb
+
 ## The Problem
 
 Creating a fresh BNB Smart Chain address does not give you privacy if you fund its first gas transaction from a centralized exchange or your primary wallet. That single gas transfer permanently links the new address to your identity graph.
