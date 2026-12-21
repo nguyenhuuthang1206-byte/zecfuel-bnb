@@ -6,6 +6,7 @@ Built for the **BNB Privacy Hackathon — Shielded Labs × NoirWallet Track**.
 
 - **Live Demo:** https://nguyenhuuthang1206-byte.github.io/zecfuel-bnb/
 - **Repository:** https://github.com/nguyenhuuthang1206-byte/zecfuel-bnb
+- **Live Contract (BSC Testnet, Chain ID 97):** [`0x406E5Dc2D39261e040B443D8677C90c99fDB991C`](https://testnet.bscscan.com/address/0x406E5Dc2D39261e040B443D8677C90c99fDB991C#code) (Sourcify `exact_match` + BscScan verified)
 
 ## The Problem
 
@@ -59,6 +60,18 @@ Build production static bundle:
 npm run build
 ```
 
+## Live BSC Testnet Deployment & On-Chain E2E Proof (Chain ID 97)
+
+Full public deployment manifest: [`deployments/bsc-testnet.json`](deployments/bsc-testnet.json).
+
+| Artifact | On-Chain Reference | Explorer / Verification |
+|---|---|---|
+| `ZecFuelVault.sol` (`solc 0.8.24`, `paris`, optimizer 200) | `0x406E5Dc2D39261e040B443D8677C90c99fDB991C` | [BscScan Contract](https://testnet.bscscan.com/address/0x406E5Dc2D39261e040B443D8677C90c99fDB991C#code) · [Sourcify exact_match](https://repo.sourcify.dev/97/0x406E5Dc2D39261e040B443D8677C90c99fDB991C) |
+| Deployment Tx (Block `149798139`, Gas `1,022,612`) | `0x692e5a1222a2dc405963dc8d69683415df120cf9b5e0a29d7d17c8f6fca3ec52` | [BscScan Deploy Tx](https://testnet.bscscan.com/tx/0x692e5a1222a2dc405963dc8d69683415df120cf9b5e0a29d7d17c8f6fca3ec52) |
+| E2E `createFundingOrder` (`0.001 tBNB` → fresh burner `0x1622...c23`) | `0x484774bb5858c5cfb1c8e0100652834442da08911860c789d7e2434cb40b275c` | [BscScan Create Tx](https://testnet.bscscan.com/tx/0x484774bb5858c5cfb1c8e0100652834442da08911860c789d7e2434cb40b275c) |
+| E2E `claimOrder` (SHA-256 preimage settled, Block `149798202`) | `0xc3bb08c8203af16297ec8a7abf688b6d2221949c54f2089a53ed3568615489d6` | [BscScan Claim Tx](https://testnet.bscscan.com/tx/0xc3bb08c8203af16297ec8a7abf688b6d2221949c54f2089a53ed3568615489d6) |
+| Negative Checks (`npm run e2e:testnet`) | `rejectedWrongPreimage: true`, `rejectedEarlyRefund: true` | Verified via `staticCall` against deployed vault |
+
 ## Real vs. Simulated Scope (Honest Matrix)
 
 | Component | Status | Verification |
@@ -67,8 +80,8 @@ npm run build
 | ZIP-321 URI builder/parser & `BigInt` zatoshi math | **Real** | `tests/zecProtocol.test.mjs` |
 | SHA-256 HTLC preimage/hashlock verification | **Real** | `src/core/zecProtocol.js` + `ZecFuelVault.sol` |
 | Live BSC Testnet (`chainId 97`) RPC wallet & receipt inspector | **Real** | `eth_blockNumber`, `eth_getBalance`, `eth_getTransactionCount`, `eth_getTransactionReceipt` |
-| `contracts/ZecFuelVault.sol` (Solidity `0.8.24`, `nonReentrant`, bounded expiry/memo) | **Compiled & ABI-tested** (`solc 0.8.24`, 0 warnings) | `npm run compile`, `npm run estimate:gas`, `tests/vaultContract.test.mjs` |
-| On-chain BSC Testnet (`chainId 97`) deployment & E2E tx | **Script-ready** (awaiting testnet `tBNB` funding) | `npm run deploy:testnet` & `npm run e2e:testnet` |
+| `contracts/ZecFuelVault.sol` (Solidity `0.8.24`, `nonReentrant`, bounded expiry/memo) | **Real (Deployed & Source-Verified)** | [BscScan Contract](https://testnet.bscscan.com/address/0x406E5Dc2D39261e040B443D8677C90c99fDB991C#code) · `8/8` tests pass |
+| On-chain BSC Testnet (`chainId 97`) E2E (`createFundingOrder` → negative checks → `claimOrder`) | **Real (Executed on BSC Testnet 97)** | [Create Tx](https://testnet.bscscan.com/tx/0x484774bb5858c5cfb1c8e0100652834442da08911860c789d7e2434cb40b275c) · [Claim Tx](https://testnet.bscscan.com/tx/0xc3bb08c8203af16297ec8a7abf688b6d2221949c54f2089a53ed3568615489d6) |
 | Decentralized ZEC solver network | **Simulated / Future milestone** | Documented in [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) |
 
 ## Security & Threat Model

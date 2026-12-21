@@ -27,6 +27,18 @@ import {
   sendShieldedZec,
 } from './wallet/noirBridge';
 
+const LIVE_TESTNET_DEPLOYMENT = {
+  chainId: 97,
+  vaultAddress: '0x406E5Dc2D39261e040B443D8677C90c99fDB991C',
+  vaultUrl: 'https://testnet.bscscan.com/address/0x406E5Dc2D39261e040B443D8677C90c99fDB991C#code',
+  deployTxHash: '0x692e5a1222a2dc405963dc8d69683415df120cf9b5e0a29d7d17c8f6fca3ec52',
+  deployTxUrl: 'https://testnet.bscscan.com/tx/0x692e5a1222a2dc405963dc8d69683415df120cf9b5e0a29d7d17c8f6fca3ec52',
+  createTxHash: '0x484774bb5858c5cfb1c8e0100652834442da08911860c789d7e2434cb40b275c',
+  createTxUrl: 'https://testnet.bscscan.com/tx/0x484774bb5858c5cfb1c8e0100652834442da08911860c789d7e2434cb40b275c',
+  claimTxHash: '0xc3bb08c8203af16297ec8a7abf688b6d2221949c54f2089a53ed3568615489d6',
+  claimTxUrl: 'https://testnet.bscscan.com/tx/0xc3bb08c8203af16297ec8a7abf688b6d2221949c54f2089a53ed3568615489d6',
+};
+
 type PresetId = UseCasePreset['id'];
 
 interface ActiveOrder {
@@ -105,8 +117,8 @@ export default function App() {
   const [verifyInputPreimage, setVerifyInputPreimage] = useState<string>('');
   const [copiedKey, setCopiedKey] = useState<string>('');
 
-  // Independent BSC Testnet tx verifier
-  const [txHashInput, setTxHashInput] = useState<string>('');
+  // Independent BSC Testnet tx verifier (pre-filled with live E2E claimOrder tx)
+  const [txHashInput, setTxHashInput] = useState<string>(LIVE_TESTNET_DEPLOYMENT.claimTxHash);
   const [txVerifying, setTxVerifying] = useState(false);
   const [txResult, setTxResult] = useState<BscTxVerification | null>(null);
   const [txError, setTxError] = useState<string>('');
@@ -328,7 +340,7 @@ export default function App() {
       {
         protocol: 'ZecFuelBNB/v1',
         chain: { name: BSC_TESTNET_CONFIG.name, chainId: BSC_TESTNET_CONFIG.chainId },
-        contract: 'ZecFuelVault.sol (claimOrder)',
+        contract: `ZecFuelVault (${LIVE_TESTNET_DEPLOYMENT.vaultAddress})`,
         orderId: order.orderId,
         useCase: order.preset,
         recipientBsc: order.recipientBsc,
@@ -361,6 +373,15 @@ export default function App() {
         </div>
 
         <div className="rpc-pill-bar">
+          <a
+            className="pill pill-pass"
+            href={LIVE_TESTNET_DEPLOYMENT.vaultUrl}
+            target="_blank"
+            rel="noreferrer"
+            style={{ textDecoration: 'none' }}
+          >
+            Vault Live: {shortHex(LIVE_TESTNET_DEPLOYMENT.vaultAddress, 6, 4)} ↗
+          </a>
           <span className={`pill ${rpcState.ok ? 'pill-pass' : 'pill-warn'}`}>
             {rpcState.ok
               ? `BSC Testnet #${rpcState.block?.toLocaleString()} · ${rpcState.latencyMs} ms`
@@ -772,7 +793,19 @@ export default function App() {
             </div>
             <p style={{ margin: '0 0 10px', color: 'var(--ink-secondary)', fontSize: '13px' }}>
               Paste any BNB Smart Chain Testnet transaction hash to verify execution status and gas
-              used directly against public BSC Testnet RPC.
+              used directly against public BSC Testnet RPC. Pre-filled with live E2E{' '}
+              <code>claimOrder</code> tx:{' '}
+              <a href={LIVE_TESTNET_DEPLOYMENT.createTxUrl} target="_blank" rel="noreferrer">
+                Create Tx ↗
+              </a>{' '}
+              ·{' '}
+              <a href={LIVE_TESTNET_DEPLOYMENT.claimTxUrl} target="_blank" rel="noreferrer">
+                Claim Tx ↗
+              </a>{' '}
+              ·{' '}
+              <a href={LIVE_TESTNET_DEPLOYMENT.vaultUrl} target="_blank" rel="noreferrer">
+                Verified Vault ↗
+              </a>
             </p>
             <div className="input-inline">
               <input
@@ -849,8 +882,11 @@ export default function App() {
           ZecFuel BNB · Built for BNB Privacy Hackathon (Shielded Labs × NoirWallet Track)
         </span>
         <span>
-          Contract: <code>contracts/ZecFuelVault.sol</code> · SDK:{' '}
-          <code>@rhea-finance/zcash-wallet-adapter</code>
+          Vault (BSC Testnet 97):{' '}
+          <a href={LIVE_TESTNET_DEPLOYMENT.vaultUrl} target="_blank" rel="noreferrer">
+            <code>{shortHex(LIVE_TESTNET_DEPLOYMENT.vaultAddress, 10, 6)}</code>
+          </a>{' '}
+          · SDK: <code>@rhea-finance/zcash-wallet-adapter</code>
         </span>
       </footer>
     </div>

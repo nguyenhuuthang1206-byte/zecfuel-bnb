@@ -1,0 +1,34 @@
+{
+  "network": "bsc-testnet",
+  "chainId": 97,
+  "rpc": "https://bsc-testnet-rpc.publicnode.com",
+  "contractName": "ZecFuelVault",
+  "address": "0x406E5Dc2D39261e040B443D8677C90c99fDB991C",
+  "deployer": "0xE651f9C2B533b4ab9024BC0019CC667e9e25278f",
+  "txHash": "0x692e5a1222a2dc405963dc8d69683415df120cf9b5e0a29d7d17c8f6fca3ec52",
+  "blockNumber": 149798139,
+  "gasUsed": "1022612",
+  "bscscanAddress": "https://testnet.bscscan.com/address/0x406E5Dc2D39261e040B443D8677C90c99fDB991C#code",
+  "bscscanTx": "https://testnet.bscscan.com/tx/0x692e5a1222a2dc405963dc8d69683415df120cf9b5e0a29d7d17c8f6fca3ec52",
+  "deployedAt": "2026-12-21T16:11:04.237Z",
+  "verification": {
+    "sourcify": "exact_match",
+    "sourcifyUrl": "https://repo.sourcify.dev/97/0x406E5Dc2D39261e040B443D8677C90c99fDB991C",
+    "bscscanVerified": true,
+    "compiler": "0.8.24+commit.e11b9ed9",
+    "evmVersion": "paris",
+    "optimizerRuns": 200
+  },
+  "e2e": {
+    "orderId": "0xf1367879716da2a5b1cab84085cad510e5cc1b3bb4beb158aa8545f9d8be94bf",
+    "recipient": "0x1622e1aFcFFab087D6AE2475601A1F81FDFc3c23",
+    "recipientBalanceTbnb": "0.001",
+    "createTx": "https://testnet.bscscan.com/tx/0x484774bb5858c5cfb1c8e0100652834442da08911860c789d7e2434cb40b275c",
+    "claimTx": "https://testnet.bscscan.com/tx/0xc3bb08c8203af16297ec8a7abf688b6d2221949c54f2089a53ed3568615489d6",
+    "claimBlock": 149798202,
+    "negativeChecks": {
+      "rejectedWrongPreimage": true,
+      "rejectedEarlyRefund": true
+    }
+  }
+}

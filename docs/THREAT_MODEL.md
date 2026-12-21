@@ -32,4 +32,4 @@
 
 - **Timing / Amount Correlation:** On low-volume testnets, matching a shielded ZEC deposit timestamp/amount with a BSC `OrderCreated` event could correlate a solver batch. Production deployments should use standardized gas denominations (e.g., `0.01 / 0.05 / 0.1 BNB`) and randomized settlement jitter.
 - **Solver Viewing-Key Trust:** The solver verifying shielded ZEC receipts learns the encrypted ZIP-321 memo for that order (never the payer's spend key or wallet balance).
-- **Testnet Deployment Status:** `ZecFuelVault.sol` compiles cleanly with `solc 0.8.24` and is ready for BSC Testnet (`chainId 97`) deployment via `scripts/deploy-bsc-testnet.mjs` once testnet gas (`tBNB`) is funded.
+- **Testnet Deployment Status:** `ZecFuelVault.sol` (`solc 0.8.24`, `paris`, optimizer 200) is live and source-verified on BSC Testnet (`chainId 97`) at [`0x406E5Dc2D39261e040B443D8677C90c99fDB991C`](https://testnet.bscscan.com/address/0x406E5Dc2D39261e040B443D8677C90c99fDB991C#code) (deploy tx `0x692e5a...3ec52`, E2E `createFundingOrder` `0x484774...275c`, `claimOrder` `0xc3bb08...89d6`, plus 2 negative-path revert checks in `deployments/bsc-testnet.json`).
