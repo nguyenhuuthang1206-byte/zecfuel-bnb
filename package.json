@@ -8,6 +8,10 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
+    "compile": "node scripts/compile-vault.mjs",
+    "estimate:gas": "node scripts/estimate-gas.mjs",
+    "deploy:testnet": "node scripts/deploy-bsc-testnet.mjs",
+    "e2e:testnet": "node scripts/e2e-bsc-testnet.mjs",
     "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
@@ -21,6 +25,8 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.3.4",
+    "ethers": "^6.13.5",
+    "solc": "^0.8.24",
     "typescript": "^5.7.3",
     "vite": "^6.1.0"
   }

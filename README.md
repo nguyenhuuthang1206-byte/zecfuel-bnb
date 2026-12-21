@@ -59,11 +59,21 @@ Build production static bundle:
 npm run build
 ```
 
-## Honest Scope & Trade-Offs
+## Real vs. Simulated Scope (Honest Matrix)
 
-- **Testnet-first verification**: The live demo queries BNB Smart Chain Testnet (`chainId 97`) in real time and runs full SHA-256 HTLC verification in-browser without requiring mainnet funds or API keys.
-- **Solver liquidity assumption**: In production, a decentralized solver network watches shielded ZEC receipts (using viewing keys) and fronts BNB liquidity into `ZecFuelVault.sol`. This hackathon build focuses on the client-side NoirWallet adapter, ZIP-321 protocol, SHA-256 HTLC contract, and live BSC Testnet verification rail.
-- **NoirWallet extension dependency**: Because `window.noirwallet.zcash` is only present when the Noir browser extension is installed, the app automatically offers both real `NoirZcashWalletAdapter` calls and a deterministic Testnet Sandbox mode + ZIP-321 QR code so anyone can test end-to-end immediately.
+| Component | Status | Verification |
+|---|---|---|
+| `@rhea-finance/zcash-wallet-adapter` (`NoirZcashWalletAdapter`) | **Real SDK** (with Sandbox fallback when extension is absent) | `src/wallet/noirBridge.ts` |
+| ZIP-321 URI builder/parser & `BigInt` zatoshi math | **Real** | `tests/zecProtocol.test.mjs` |
+| SHA-256 HTLC preimage/hashlock verification | **Real** | `src/core/zecProtocol.js` + `ZecFuelVault.sol` |
+| Live BSC Testnet (`chainId 97`) RPC wallet & receipt inspector | **Real** | `eth_blockNumber`, `eth_getBalance`, `eth_getTransactionCount`, `eth_getTransactionReceipt` |
+| `contracts/ZecFuelVault.sol` (Solidity `0.8.24`, `nonReentrant`, bounded expiry/memo) | **Compiled & ABI-tested** (`solc 0.8.24`, 0 warnings) | `npm run compile`, `npm run estimate:gas`, `tests/vaultContract.test.mjs` |
+| On-chain BSC Testnet (`chainId 97`) deployment & E2E tx | **Script-ready** (awaiting testnet `tBNB` funding) | `npm run deploy:testnet` & `npm run e2e:testnet` |
+| Decentralized ZEC solver network | **Simulated / Future milestone** | Documented in [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) |
+
+## Security & Threat Model
+
+See [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) for public vs. shielded data boundaries, preimage mempool front-running mitigation (immutable `ord.recipient` binding), reentrancy protection, and bounded expiry/memo rules.
 
 ## License
 
