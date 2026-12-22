@@ -395,6 +395,7 @@ export default function App() {
         </div>
       </header>
 
+      <main>
       <section className="lead-block">
         <div>
           <h2 className="lead-heading">
@@ -429,7 +430,7 @@ export default function App() {
         </div>
       </section>
 
-      <main className="workspace-grid">
+      <div className="workspace-grid">
         {/* LEFT COLUMN: Interactive Flow */}
         <div>
           {/* STEP 1: NOIR WALLET */}
@@ -875,6 +876,7 @@ export default function App() {
             </ul>
           </section>
         </div>
+      </div>
       </main>
 
       <footer className="footer-bar">
