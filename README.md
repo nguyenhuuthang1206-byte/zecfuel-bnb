@@ -5,7 +5,7 @@
 Built for the **BNB Privacy Hackathon — Shielded Labs × NoirWallet Track**.
 
 - **Live Demo:** https://nguyenhuuthang1206-byte.github.io/zecfuel-bnb/
-- **Demo Video (1080p):** https://youtu.be/JIuQs0Q5vbk
+- **Demo Video (1080p, narrated walkthrough):** [`docs/demo-1080p.mp4`](docs/demo-1080p.mp4) (81s, 1080p live UI + BSC Testnet RPC walkthrough with local Kokoro TTS narration) · YouTube mirror: https://youtu.be/JIuQs0Q5vbk
 - **HackQuest Submission:** https://www.hackquest.io/projects/ZecFuel-BNB
 - **Repository:** https://github.com/nguyenhuuthang1206-byte/zecfuel-bnb
 - **Live Contract (BSC Testnet, Chain ID 97):** [`0x406E5Dc2D39261e040B443D8677C90c99fDB991C`](https://testnet.bscscan.com/address/0x406E5Dc2D39261e040B443D8677C90c99fDB991C#code) (Sourcify `exact_match` + BscScan verified)
